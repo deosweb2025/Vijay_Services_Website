@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#334155" stroke-width="3" />
+  <circle cx="60" cy="60" r="36" fill="#2C5E8A" />
+  <defs>
+    <path id="topArc" d="M 16,60 A 44,44 0 1,1 104,60" />
+    <path id="bottomArc" d="M 16,60 A 44,44 0 1,0 104,60" />
+  </defs>
+  <text fill="#1e293b" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="1.2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">VIJAY SERVICES</textPath>
+  </text>
+  <text fill="#1e293b" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1.5">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">KOLKATA</textPath>
+  </text>
+  <circle cx="15" cy="52" r="2.2" fill="#1e293b" />
+  <circle cx="14" cy="60" r="2.2" fill="#1e293b" />
+  <circle cx="15" cy="68" r="2.2" fill="#1e293b" />
+  <circle cx="105" cy="52" r="2.2" fill="#1e293b" />
+  <circle cx="106" cy="60" r="2.2" fill="#1e293b" />
+  <circle cx="105" cy="68" r="2.2" fill="#1e293b" />
+  <text x="60" y="75" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="48" font-weight="bold">S</text>
+  <text x="54" y="73" text-anchor="middle" fill="#C0392B" font-family="Georgia, serif" font-size="38" font-weight="bold">V</text>
+</svg>
