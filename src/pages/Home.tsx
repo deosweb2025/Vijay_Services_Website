@@ -61,7 +61,7 @@ export default function Home() {
             for Home Appliances Repair &amp; <br className="hidden sm:inline" />
             Service
           </h1>
-          <p className="mx-auto mt-6 max-w-4xl text-sm font-normal text-[#111111] sm:text-[15px]">
+          <p className="mx-auto mt-6 text-sm font-semibold text-black sm:whitespace-nowrap sm:text-base">
             We are a industry expert service centre for many different brands in Kolkata. We have
             solved more than 1,00,000+ queries still Now!
           </p>

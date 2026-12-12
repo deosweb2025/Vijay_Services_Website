@@ -14,9 +14,9 @@ export const SITE_ASSETS = {
   logo: '/images/logo.png',
   heroBg: 'https://vijayservices.in/wp-content/uploads/2023/01/home_appliances-1.jpg',
   trustBadges: {
-    transparentPrices: 'https://vijayservices.in/wp-content/uploads/2023/01/Untitled-design-2.jpg',
-    onTimeService: 'https://vijayservices.in/wp-content/uploads/2023/01/Untitled-design-1.jpg',
-    certifiedTechs: 'https://vijayservices.in/wp-content/uploads/2023/01/Untitled-design.jpg',
+    transparentPrices: '/images/best-price.png',
+    onTimeService: '/images/satisfaction.png',
+    certifiedTechs: '/images/technician.png',
   },
   testimonials: [
     'https://vijayservices.in/wp-content/uploads/2023/01/1.jpg',
