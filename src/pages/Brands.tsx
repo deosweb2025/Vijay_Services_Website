@@ -61,11 +61,22 @@ export default function Brands() {
         {/* 2-Column Single Brand Logo + Form */}
         <div className="mt-10 grid items-center gap-10 md:grid-cols-2">
           <div className="flex justify-center">
-            <img
-              src={activeBrand.logo}
-              alt={`${brandName} Service Center Kolkata`}
-              className="max-h-52 w-auto object-contain"
-            />
+            {activeBrand.logo ? (
+              <img
+                src={activeBrand.logo}
+                alt={`${brandName} Service Center Kolkata`}
+                className="max-h-52 w-auto object-contain"
+              />
+            ) : (
+              <div className="rounded-xl border border-gray-200 bg-gray-50 px-12 py-14 text-center shadow-xs">
+                <span
+                  className="text-4xl font-black tracking-tight sm:text-5xl"
+                  style={{ color: activeBrand.color }}
+                >
+                  {brandName}
+                </span>
+              </div>
+            )}
           </div>
           <div>
             <ContactForm variant="light" />
@@ -89,13 +100,24 @@ export default function Brands() {
                 className="flex transition-transform duration-500 ease-in-out"
                 style={{ transform: `translateX(-${activeSlide * 100}%)` }}
               >
-                {SITE_ASSETS.testimonials.map((imgUrl, idx) => (
-                  <div key={idx} className="w-full shrink-0 px-1 sm:px-2">
-                    <img
-                      src={imgUrl}
-                      alt={`Customer Review ${idx + 1}`}
-                      className="mx-auto h-auto w-full scale-125 object-contain sm:scale-110"
-                    />
+                {SITE_ASSETS.testimonials.map((review, idx) => (
+                  <div key={idx} className="w-full shrink-0 px-2">
+                    <div className="mx-auto max-w-xl rounded-lg border border-gray-200 bg-white p-6 shadow-xs">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#4B63D6] text-sm font-bold text-white">
+                          {review.name.charAt(0)}
+                        </div>
+                        <div>
+                          <p className="text-sm font-bold text-gray-900">{review.name}</p>
+                          <p className="text-xs text-gray-500">{review.meta}</p>
+                        </div>
+                      </div>
+                      <div className="mt-3 flex items-center gap-2">
+                        <span className="text-sm tracking-tight text-amber-400">★★★★★</span>
+                        <span className="text-xs text-gray-500">{review.time}</span>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-gray-700">{review.text}</p>
+                    </div>
                   </div>
                 ))}
               </div>

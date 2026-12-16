@@ -7,22 +7,45 @@ export interface ServiceItem {
 
 export interface BrandItem {
   name: string;
-  logo: string;
+  color: string;
+  logo?: string;
+}
+
+export interface ReviewItem {
+  name: string;
+  meta: string;
+  time: string;
+  text: string;
 }
 
 export const SITE_ASSETS = {
   logo: '/images/logo.png',
-  heroBg: 'https://vijayservices.in/wp-content/uploads/2023/01/home_appliances-1.jpg',
+  heroBg: '/images/hero-bg.jpg',
   trustBadges: {
     transparentPrices: '/images/best-price.png',
     onTimeService: '/images/satisfaction.png',
     certifiedTechs: '/images/technician.png',
   },
   testimonials: [
-    'https://vijayservices.in/wp-content/uploads/2023/01/1.jpg',
-    'https://vijayservices.in/wp-content/uploads/2023/01/2.jpg',
-    'https://vijayservices.in/wp-content/uploads/2023/01/3.jpg',
-  ],
+    {
+      name: 'Aditya Singh',
+      meta: '2 reviews',
+      time: '7 months ago',
+      text: 'Very good',
+    },
+    {
+      name: 'Prabhu Riya Roy',
+      meta: 'Local Guide · 14 reviews · 33 photos',
+      time: '2 years ago',
+      text: 'Home appliances service center, well trained technicians.',
+    },
+    {
+      name: 'Shahroze Reza',
+      meta: '6 reviews · 6 photos',
+      time: '4 months ago',
+      text: 'Highly trained technicians with an impeccable performance. A highly satisfied customer of Mirza Sohail Kibriya, a technician from the services.',
+    },
+  ] as ReviewItem[],
 };
 
 export const BUSINESS_INFO = {
@@ -60,7 +83,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'washing-machine',
     title: 'Washing Machine',
-    image: 'https://vijayservices.in/wp-content/uploads/2023/01/washing_machine_600x600.jpg',
+    image: '/images/washing-machine.jpg',
     paragraphs: [
       'If you’re looking for a washing machine repair, we’ve got you covered.',
       'We are the best in the business, and we can help you with any issue that arises with your washing machine. From fixing broken parts to replacing damaged ones, we will get your machine up and running again in no time.',
@@ -112,21 +135,21 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const BRANDS: BrandItem[] = [
-  { name: 'Bajaj', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Bajaj-1.jpg' },
-  { name: 'Blue Star', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Blue-Star.jpg' },
-  { name: 'Carrier', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Carrier-3.jpg' },
-  { name: 'Daikin', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Daikin-3.jpg' },
-  { name: 'Electrolux', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Electroloux.jpg' },
-  { name: 'Godrej', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Godrej-3.jpg' },
-  { name: 'Hitachi', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Hitachi-3.jpg' },
-  { name: 'IFB', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/IFB-3.jpg' },
-  { name: 'LG', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/LG-3.jpg' },
-  { name: 'Lloyd', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Lloyd-3.jpg' },
-  { name: 'Panasonic', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Panasonic-3.jpg' },
-  { name: 'Samsung', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Samsung-3.jpg' },
-  { name: 'Sony', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Sony-1.jpg' },
-  { name: 'Toshiba', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Toshibha.jpg' },
-  { name: 'Videocon', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Videocon-1.jpg' },
-  { name: 'Voltas', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Voltas-3.jpg' },
-  { name: 'Whirlpool', logo: 'https://vijayservices.in/wp-content/uploads/2023/01/Whirlpool-3.jpg' },
+  { name: 'BAJAJ', color: '#E65100', logo: '/images/brands/bajaj.png' },
+  { name: 'BLUE STAR', color: '#004B8D', logo: '/images/brands/blue-star.png' },
+  { name: 'Carrier', color: '#003399', logo: '/images/brands/carrier.png' },
+  { name: 'DAIKIN', color: '#00A0E9', logo: '/images/brands/daikin.png' },
+  { name: 'Electrolux', color: '#011E41', logo: '/images/brands/electrolux.png' },
+  { name: 'Godrej', color: '#D71920', logo: '/images/brands/godrej.png' },
+  { name: 'HITACHI', color: '#E60012', logo: '/images/brands/hitachi.png' },
+  { name: 'IFB', color: '#D32F2F', logo: '/images/brands/ifb.png' },
+  { name: 'LG', color: '#A50034', logo: '/images/brands/lg.png' },
+  { name: 'LLOYD', color: '#3949AB', logo: '/images/brands/lloyd.png' },
+  { name: 'Panasonic', color: '#003399', logo: '/images/brands/panasonic.png' },
+  { name: 'SAMSUNG', color: '#1428A0', logo: '/images/brands/samsung.jpg' },
+  { name: 'SONY', color: '#000000', logo: '/images/brands/sony.png' },
+  { name: 'TOSHIBA', color: '#E60012', logo: '/images/brands/toshiba.png' },
+  { name: 'VIDEOCON', color: '#66B32E', logo: '/images/brands/videocon.png' },
+  { name: 'VOLTAS', color: '#005BAC', logo: '/images/brands/voltas.png' },
+  { name: 'Whirlpool', color: '#14171C', logo: '/images/brands/whirlpool.png' },
 ];

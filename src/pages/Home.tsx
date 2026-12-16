@@ -32,7 +32,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (brandSlide === BRANDS.length) {
+    if (brandSlide >= BRANDS.length) {
       const resetTimer = setTimeout(() => {
         setBrandAnimate(false);
         setBrandSlide(0);
@@ -149,13 +149,24 @@ export default function Home() {
                 className="flex transition-transform duration-500 ease-in-out"
                 style={{ transform: `translateX(-${activeSlide * 100}%)` }}
               >
-                {SITE_ASSETS.testimonials.map((imgUrl, idx) => (
-                  <div key={idx} className="w-full shrink-0 px-1 sm:px-2">
-                    <img
-                      src={imgUrl}
-                      alt={`Customer Review ${idx + 1}`}
-                      className="mx-auto h-auto w-full scale-125 object-contain sm:scale-110"
-                    />
+                {SITE_ASSETS.testimonials.map((review, idx) => (
+                  <div key={idx} className="w-full shrink-0 px-2">
+                    <div className="mx-auto max-w-xl rounded-lg border border-gray-200 bg-white p-6 shadow-xs">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#4B63D6] text-sm font-bold text-white">
+                          {review.name.charAt(0)}
+                        </div>
+                        <div>
+                          <p className="text-sm font-bold text-gray-900">{review.name}</p>
+                          <p className="text-xs text-gray-500">{review.meta}</p>
+                        </div>
+                      </div>
+                      <div className="mt-3 flex items-center gap-2">
+                        <span className="text-sm tracking-tight text-amber-400">★★★★★</span>
+                        <span className="text-xs text-gray-500">{review.time}</span>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-gray-700">{review.text}</p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -207,13 +218,22 @@ export default function Home() {
               {[...BRANDS, ...BRANDS.slice(0, 3)].map((brand, idx) => (
                 <div
                   key={`${brand.name}-${idx}`}
-                  className="flex w-1/3 shrink-0 items-center justify-center px-3 sm:px-6"
+                  className="flex w-1/3 shrink-0 items-center justify-center px-2 sm:px-6"
                 >
-                  <img
-                    src={brand.logo}
-                    alt={brand.name}
-                    className="h-28 w-56 object-contain sm:h-40 sm:w-64"
-                  />
+                  {brand.logo ? (
+                    <img
+                      src={brand.logo}
+                      alt={brand.name}
+                      className="h-20 w-40 object-contain sm:h-32 sm:w-56"
+                    />
+                  ) : (
+                    <span
+                      className="select-none text-center text-base font-black tracking-tight sm:text-3xl md:text-4xl"
+                      style={{ color: brand.color }}
+                    >
+                      {brand.name}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
