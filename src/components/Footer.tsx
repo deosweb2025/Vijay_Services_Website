@@ -1,84 +1,154 @@
-import { BUSINESS_INFO } from '../data/siteData';
+import { Link } from 'react-router-dom';
+import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { BRANDS, BUSINESS_INFO, KOLKATA_SERVICE_AREAS, SERVICES } from '../data/siteData';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
-  const whatsappUrl = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
-    'Hello Vijay Services, I need appliance repair service.'
-  )}`;
-
   return (
-    <>
-      <footer className="border-t border-gray-200 bg-white pb-12">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <div className="grid items-start gap-8 md:grid-cols-2">
-            <div className="overflow-hidden rounded border border-gray-200 shadow-xs">
+    <footer className="border-t border-gray-200 bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* Map */}
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-lg border border-gray-200 shadow-xs">
               <iframe
-                title="Vijay Services Location"
-                src="https://www.google.com/maps?q=Kusum+Kanan,+Garia,+Kolkata,+West+Bengal+700047&output=embed"
+                title="Vijay Services Location in Bidhannagar, Kolkata"
+                src="https://www.google.com/maps?q=Purbachal,+GA+Block,+Sector+1,+Bidhannagar,+Kolkata,+West+Bengal+700097&output=embed"
                 width="100%"
-                height="280"
+                height="260"
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <a
+                href={BUSINESS_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded border border-gray-300 px-3 py-1.5 text-xs font-bold text-[#2C5E8A] transition hover:border-[#2C5E8A] hover:bg-blue-50"
+              >
+                Open in Google Maps
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={BUSINESS_INFO.gmbProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded border border-gray-300 px-3 py-1.5 text-xs font-bold text-[#14171C] transition hover:border-[#2C5E8A] hover:text-[#2C5E8A]"
+              >
+                Google Business Profile (GMB)
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-gray-600">
+              <strong>Service Coverage in Kolkata:</strong>{' '}
+              {KOLKATA_SERVICE_AREAS.slice(0, 12).join(', ')}, and surrounding South &amp; North
+              Kolkata neighbourhoods.
+            </p>
+          </div>
 
-            <div className="space-y-4 text-sm text-[#14171C] md:text-right">
-              <h3 className="text-lg font-bold">{BUSINESS_INFO.name}</h3>
-              <p>Address : {BUSINESS_INFO.address}</p>
-              <p>
-                Contact No :{' '}
-                <a href={BUSINESS_INFO.phoneHref} className="hover:underline">
-                  {BUSINESS_INFO.phone}
-                </a>
-              </p>
-              <p>
-                Email :{' '}
-                <a href={`mailto:${BUSINESS_INFO.email}`} className="hover:underline">
-                  {BUSINESS_INFO.email}
-                </a>
-              </p>
+          {/* Services in Kolkata Links */}
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-[#14171C]">
+              Services in Kolkata
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs text-gray-700">
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={`/services/${service.id}`}
+                    className="hover:text-[#2C5E8A] hover:underline"
+                  >
+                    {service.navLabel}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/our-services" className="font-semibold text-[#2C5E8A] hover:underline">
+                  All Appliance Repair Services
+                </Link>
+              </li>
+            </ul>
+
+            <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-[#14171C]">
+              Popular Brands
+            </h3>
+            <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-gray-700">
+              {BRANDS.slice(0, 8).map((b) => (
+                <li key={b.slug}>
+                  <Link
+                    to={`/brands/${b.slug}`}
+                    className="hover:text-[#2C5E8A] hover:underline"
+                  >
+                    {b.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* NAP & Business Info */}
+          <div className="space-y-3 text-xs text-gray-700 lg:col-span-4">
+            <h3 className="text-base font-extrabold text-[#14171C]">{BUSINESS_INFO.name}</h3>
+            <p className="text-gray-600">
+              Trusted doorstep home appliance repair &amp; service centre in Kolkata for AC,
+              Refrigerator, Washing Machine, Microwave Oven, Geyser &amp; LED TV.
+            </p>
+            <div className="flex items-start gap-2 pt-1">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2C5E8A]" />
+              <span>{BUSINESS_INFO.address}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Phone className="h-4 w-4 shrink-0 text-[#2C5E8A]" />
+              <a
+                href={BUSINESS_INFO.phoneHref}
+                className="font-bold text-[#14171C] hover:text-[#2C5E8A] hover:underline"
+              >
+                {BUSINESS_INFO.phone}
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <Mail className="h-4 w-4 shrink-0 text-[#2C5E8A]" />
+              <a href={`mailto:${BUSINESS_INFO.email}`} className="hover:underline">
+                {BUSINESS_INFO.email}
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <Clock className="h-4 w-4 shrink-0 text-[#2C5E8A]" />
+              <span>{BUSINESS_INFO.hours}</span>
+            </div>
+
+            <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold text-[#2C5E8A]">
+              <Link to="/about-us" className="hover:underline">
+                About Us
+              </Link>
+              <Link to="/brands-we-work-on" className="hover:underline">
+                Brands We Service
+              </Link>
+              <Link to="/contact-us" className="hover:underline">
+                Contact Us
+              </Link>
+              <Link to="/privacy-policy" className="hover:underline">
+                Privacy Policy
+              </Link>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="bg-[#14171C] py-4 text-center text-xs text-gray-300">
-          © {new Date().getFullYear()} {BUSINESS_INFO.name} |{' '}
-          <a
-            href="https://digitalexposure.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-400 hover:underline"
-          >
-            Digital Exposure Online Services
-          </a>
-        </div>
-      </footer>
-
-      {/* Sticky Bottom CALL NOW Bar */}
-      <a
-        href={BUSINESS_INFO.phoneHref}
-        className="fixed bottom-0 left-0 right-0 z-40 block rounded-t-xl bg-[#4E73B8] py-3 text-center text-sm font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-[#3f61a1]"
-      >
-        CALL NOW
-      </a>
-
-      {/* Floating WhatsApp Button */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-6 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#67C15E] text-white shadow-xl transition hover:scale-105"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 32 32"
-          className="h-7 w-7 fill-white"
-          aria-hidden="true"
+      <div className="bg-[#14171C] px-4 py-4 pb-20 text-center text-xs text-gray-300 sm:pb-4">
+        © {CURRENT_YEAR} {BUSINESS_INFO.name} — Home Appliance Repair in Kolkata |{' '}
+        <a
+          href="https://digitalexposure.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-400 hover:underline"
         >
-          <path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.3.6 4.54 1.74 6.51L3 29l6.68-1.75A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm0 23.62c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.4A10.58 10.58 0 0 1 5.38 16c0-5.86 4.77-10.62 10.63-10.62 5.86 0 10.62 4.76 10.62 10.62 0 5.86-4.76 10.62-10.62 10.62zm5.82-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.42 4.79.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z" />
-        </svg>
-      </a>
-    </>
+          Digital Exposure Online Services
+        </a>
+      </div>
+    </footer>
   );
 }

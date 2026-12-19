@@ -1,52 +1,58 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { BUSINESS_INFO, SERVICES } from '../data/siteData';
 
 const SERVICE_LINKS = [
-  { to: '/services/air-conditioner', label: 'AIR CONDITIONER REPAIR SERVICE' },
-  { to: '/services/refrigerator', label: 'FRIDGE REPAIR – KOLKATA' },
-  { to: '/services/microwave-oven', label: 'MICROWAVE OVEN REPAIR SERVICE' },
-  { to: '/services/washing-machine', label: 'WASHING MACHINE REPAIR SERVICE' },
-  { to: '/services/geyser', label: 'GEYSER REPAIR SERVICE' },
-  { to: '/services/tv-repair', label: 'LED/LCD/CRT/PLASMA TV REPAIR SERVICE' },
+  ...SERVICES.map((s) => ({
+    to: `/services/${s.id}`,
+    label: s.navLabel,
+  })),
+  { to: '/our-services', label: 'All Appliance Services in Kolkata' },
 ];
 
 const BRAND_LINKS = [
-  { to: '/brands/whirlpool', label: 'WHIRLPOOL SERVICE CENTER' },
-  { to: '/brands/lg', label: 'LG SERVICE CENTRE KOLKATA' },
-  { to: '/brands/samsung', label: 'SAMSUNG SERVICE CENTRE KOLKATA' },
-  { to: '/brands/ifb', label: 'IFB SERVICE CENTRE KOLKATA' },
+  { to: '/brands/whirlpool', label: 'Whirlpool Service Centre in Kolkata' },
+  { to: '/brands/lg', label: 'LG Service Centre in Kolkata' },
+  { to: '/brands/samsung', label: 'Samsung Service Centre in Kolkata' },
+  { to: '/brands/ifb', label: 'IFB Service Centre in Kolkata' },
+  { to: '/brands/daikin', label: 'Daikin AC Service Centre in Kolkata' },
+  { to: '/brands/voltas', label: 'Voltas Service Centre in Kolkata' },
+  { to: '/brands-we-work-on', label: 'View All 17+ Brands in Kolkata' },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileBrandsOpen, setMobileBrandsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-xs">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5">
           <img
             src="/images/favicon.svg"
-            alt="Vijay Services Logo"
-            className="h-12 w-12 shrink-0 object-contain"
+            alt="Vijay Services Kolkata Logo"
+            className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
           />
           <div className="leading-none">
-            <div className="text-xl font-bold tracking-wide sm:text-2xl">
+            <div className="text-lg font-extrabold tracking-wide sm:text-xl">
               <span className="text-[#B33939]">VIJAY</span>{' '}
               <span className="text-[#2C5E8A]">SERVICES</span>
             </div>
-            <p className="mt-0.5 text-[9px] font-medium text-gray-600 sm:text-[10px]">
-              Kolkata&apos;s Best Service Centre for Home Appliances Repair &amp; Service
+            <p className="mt-0.5 text-[10px] font-medium text-gray-600">
+              Home Appliance Repair &amp; Service in Kolkata
             </p>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary Navigation">
           <NavLink
             to="/"
+            end
             className={({ isActive }) =>
               `text-[13px] font-bold uppercase tracking-wide transition-colors ${
-                isActive ? 'text-[#4154D6]' : 'text-[#14171C] hover:text-[#4154D6]'
+                isActive ? 'text-[#2C5E8A]' : 'text-[#14171C] hover:text-[#2C5E8A]'
               }`
             }
           >
@@ -57,22 +63,11 @@ export default function Navbar() {
             to="/about-us"
             className={({ isActive }) =>
               `text-[13px] font-bold uppercase tracking-wide transition-colors ${
-                isActive ? 'text-[#4154D6]' : 'text-[#14171C] hover:text-[#4154D6]'
+                isActive ? 'text-[#2C5E8A]' : 'text-[#14171C] hover:text-[#2C5E8A]'
               }`
             }
           >
             ABOUT US
-          </NavLink>
-
-          <NavLink
-            to="/privacy-policy"
-            className={({ isActive }) =>
-              `text-[13px] font-bold uppercase tracking-wide transition-colors ${
-                isActive ? 'text-[#4154D6]' : 'text-[#14171C] hover:text-[#4154D6]'
-              }`
-            }
-          >
-            PRIVACY POLICY
           </NavLink>
 
           <div className="group relative">
@@ -80,18 +75,18 @@ export default function Navbar() {
               to="/our-services"
               className={({ isActive }) =>
                 `inline-flex items-center gap-1 py-2 text-[13px] font-bold uppercase tracking-wide transition-colors ${
-                  isActive ? 'text-[#4154D6]' : 'text-[#14171C] hover:text-[#4154D6]'
+                  isActive ? 'text-[#2C5E8A]' : 'text-[#14171C] hover:text-[#2C5E8A]'
                 }`
               }
             >
               SERVICES <ChevronDown className="h-3.5 w-3.5" />
             </NavLink>
-            <div className="invisible absolute left-0 top-full z-50 w-72 rounded border border-gray-200 bg-white py-1.5 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
+            <div className="invisible absolute left-0 top-full z-50 w-72 rounded-md border border-gray-200 bg-white py-1.5 opacity-0 shadow-xl transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               {SERVICE_LINKS.map((s) => (
                 <Link
                   key={s.to}
                   to={s.to}
-                  className="block px-4 py-2 text-xs font-semibold text-[#14171C] hover:bg-gray-100 hover:text-[#4154D6]"
+                  className="block whitespace-nowrap px-4 py-2 text-xs font-semibold text-[#14171C] transition hover:bg-blue-50 hover:text-[#2C5E8A]"
                 >
                   {s.label}
                 </Link>
@@ -104,18 +99,18 @@ export default function Navbar() {
               to="/brands-we-work-on"
               className={({ isActive }) =>
                 `inline-flex items-center gap-1 py-2 text-[13px] font-bold uppercase tracking-wide transition-colors ${
-                  isActive ? 'text-[#4154D6]' : 'text-[#14171C] hover:text-[#4154D6]'
+                  isActive ? 'text-[#2C5E8A]' : 'text-[#14171C] hover:text-[#2C5E8A]'
                 }`
               }
             >
-              BRANDS WE WORK ON <ChevronDown className="h-3.5 w-3.5" />
+              BRANDS <ChevronDown className="h-3.5 w-3.5" />
             </NavLink>
-            <div className="invisible absolute left-0 top-full z-50 w-64 rounded border border-gray-200 bg-white py-1.5 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
+            <div className="invisible absolute left-0 top-full z-50 w-72 rounded-md border border-gray-200 bg-white py-1.5 opacity-0 shadow-xl transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               {BRAND_LINKS.map((b) => (
                 <Link
                   key={b.to}
                   to={b.to}
-                  className="block px-4 py-2 text-xs font-semibold text-[#14171C] hover:bg-gray-100 hover:text-[#4154D6]"
+                  className="block whitespace-nowrap px-4 py-2 text-xs font-semibold text-[#14171C] transition hover:bg-blue-50 hover:text-[#2C5E8A]"
                 >
                   {b.label}
                 </Link>
@@ -127,47 +122,137 @@ export default function Navbar() {
             to="/contact-us"
             className={({ isActive }) =>
               `text-[13px] font-bold uppercase tracking-wide transition-colors ${
-                isActive ? 'text-[#4154D6]' : 'text-[#14171C] hover:text-[#4154D6]'
+                isActive ? 'text-[#2C5E8A]' : 'text-[#14171C] hover:text-[#2C5E8A]'
               }`
             }
           >
             CONTACT US
           </NavLink>
+
+          <a
+            href={BUSINESS_INFO.phoneHref}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#2C5E8A] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#1f476b]"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            {BUSINESS_INFO.phone}
+          </a>
         </nav>
 
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           className="inline-flex items-center justify-center rounded p-2 text-[#14171C] hover:bg-gray-100 lg:hidden"
-          aria-label="Toggle menu"
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-gray-200 bg-white px-4 py-3 lg:hidden">
-          <div className="flex flex-col gap-2">
-            <NavLink to="/" onClick={() => setOpen(false)} className="py-1.5 text-xs font-bold uppercase text-[#14171C]">
+        <nav
+          className="border-t border-gray-200 bg-white px-4 py-3 lg:hidden"
+          aria-label="Mobile Navigation"
+        >
+          <div className="flex flex-col gap-1">
+            <NavLink
+              to="/"
+              end
+              onClick={() => setOpen(false)}
+              className="rounded px-2 py-2 text-xs font-bold uppercase text-[#14171C] hover:bg-gray-50"
+            >
               HOME
             </NavLink>
-            <NavLink to="/about-us" onClick={() => setOpen(false)} className="py-1.5 text-xs font-bold uppercase text-[#14171C]">
+            <NavLink
+              to="/about-us"
+              onClick={() => setOpen(false)}
+              className="rounded px-2 py-2 text-xs font-bold uppercase text-[#14171C] hover:bg-gray-50"
+            >
               ABOUT US
             </NavLink>
-            <NavLink to="/privacy-policy" onClick={() => setOpen(false)} className="py-1.5 text-xs font-bold uppercase text-[#14171C]">
-              PRIVACY POLICY
-            </NavLink>
-            <NavLink to="/our-services" onClick={() => setOpen(false)} className="py-1.5 text-xs font-bold uppercase text-[#14171C]">
-              SERVICES
-            </NavLink>
-            <NavLink to="/brands-we-work-on" onClick={() => setOpen(false)} className="py-1.5 text-xs font-bold uppercase text-[#14171C]">
-              BRANDS WE WORK ON
-            </NavLink>
-            <NavLink to="/contact-us" onClick={() => setOpen(false)} className="py-1.5 text-xs font-bold uppercase text-[#14171C]">
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                className="flex w-full items-center justify-between rounded px-2 py-2 text-xs font-bold uppercase text-[#14171C] hover:bg-gray-50"
+                aria-expanded={mobileServicesOpen}
+              >
+                <span>SERVICES IN KOLKATA</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    mobileServicesOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {mobileServicesOpen && (
+                <div className="ml-3 flex flex-col border-l border-gray-200 pl-3">
+                  {SERVICE_LINKS.map((s) => (
+                    <Link
+                      key={s.to}
+                      to={s.to}
+                      onClick={() => setOpen(false)}
+                      className="py-1.5 text-xs font-medium text-gray-700 hover:text-[#2C5E8A]"
+                    >
+                      {s.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileBrandsOpen((prev) => !prev)}
+                className="flex w-full items-center justify-between rounded px-2 py-2 text-xs font-bold uppercase text-[#14171C] hover:bg-gray-50"
+                aria-expanded={mobileBrandsOpen}
+              >
+                <span>BRANDS WE WORK ON</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${mobileBrandsOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {mobileBrandsOpen && (
+                <div className="ml-3 flex flex-col border-l border-gray-200 pl-3">
+                  {BRAND_LINKS.map((b) => (
+                    <Link
+                      key={b.to}
+                      to={b.to}
+                      onClick={() => setOpen(false)}
+                      className="py-1.5 text-xs font-medium text-gray-700 hover:text-[#2C5E8A]"
+                    >
+                      {b.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <NavLink
+              to="/contact-us"
+              onClick={() => setOpen(false)}
+              className="rounded px-2 py-2 text-xs font-bold uppercase text-[#14171C] hover:bg-gray-50"
+            >
               CONTACT US
             </NavLink>
+            <NavLink
+              to="/privacy-policy"
+              onClick={() => setOpen(false)}
+              className="rounded px-2 py-2 text-xs font-bold uppercase text-[#14171C] hover:bg-gray-50"
+            >
+              PRIVACY POLICY
+            </NavLink>
+
+            <a
+              href={BUSINESS_INFO.phoneHref}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded bg-[#2C5E8A] px-4 py-2.5 text-xs font-bold text-white"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              Call {BUSINESS_INFO.phone}
+            </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

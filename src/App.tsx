@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import FloatingCallWhatsApp from './components/FloatingCallWhatsApp';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import AboutUs from './pages/AboutUs';
 import Brands from './pages/Brands';
 import ContactUs from './pages/ContactUs';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Services from './pages/Services';
 
@@ -33,10 +35,11 @@ export default function App() {
             <Route path="/brands/:brandSlug" element={<Brands />} />
             <Route path="/contact-us" element={<ContactUs />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
+        <FloatingCallWhatsApp />
       </div>
     </BrowserRouter>
   );

@@ -1,174 +1,253 @@
-import { useState, type FormEvent } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { useId, useState, type FormEvent } from 'react';
+import { CheckCircle2, ExternalLink, MessageCircle, Phone } from 'lucide-react';
+import { BUSINESS_INFO } from '../data/siteData';
 
 interface ContactFormProps {
   variant?: 'dark' | 'light';
+  defaultDevice?: string;
+  contextLabel?: string;
 }
 
-export default function ContactForm({ variant = 'dark' }: ContactFormProps) {
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+const DEVICE_OPTIONS = [
+  'Air Conditioner',
+  'Refrigerator / Fridge',
+  'Washing Machine',
+  'Microwave Oven',
+  'Geyser / Water Heater',
+  'LED / LCD / Smart TV',
+  'Other Home Appliance',
+];
+
+export default function ContactForm({
+  variant = 'dark',
+  defaultDevice = '',
+  contextLabel,
+}: ContactFormProps) {
+  const uid = useId();
+  const [status, setStatus] = useState<'idle' | 'success'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [whatsappLink, setWhatsappLink] = useState('');
+  const [selectedDevice, setSelectedDevice] = useState(defaultDevice);
+
   const labelClass =
     variant === 'light'
       ? 'mb-1 block text-xs font-semibold text-[#14171C]'
       : 'mb-1 block text-xs font-semibold text-gray-200';
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  const inputClass =
+    'w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#4B63D6] focus:outline-none focus:ring-1 focus:ring-[#4B63D6]';
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus('submitting');
     setErrorMessage('');
 
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY';
-    formData.append('access_key', accessKey);
-    formData.append('subject', 'New Contact Form(LIVE) Submission - Vijay Services');
 
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await response.json();
+    const name = String(formData.get('name') ?? '').trim();
+    const phone = String(formData.get('phone') ?? '').trim();
+    const area = String(formData.get('area') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const warranty = String(formData.get('warranty_status') ?? '').trim();
+    const device = String(formData.get('device_type') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
 
-      if (data.success) {
-        setStatus('success');
-        form.reset();
-      } else {
-        setStatus('error');
-        setErrorMessage(
-          data.message || 'Could not submit form. Please call +91 7980529967.'
-        );
-      }
-    } catch {
-      setStatus('error');
-      setErrorMessage('Network error. Please call +91 7980529967 directly.');
+    const digitsOnly = phone.replace(/\D/g, '');
+    if (digitsOnly.length < 10) {
+      setErrorMessage('Please enter a valid 10-digit mobile number so we can reach you.');
+      return;
     }
+
+    const lines = [
+      `*New Service Booking – ${BUSINESS_INFO.name} (Kolkata)*`,
+      contextLabel ? `*Source:* ${contextLabel}` : '',
+      `*Full Name:* ${name}`,
+      `*Phone:* ${phone}`,
+      area ? `*Area in Kolkata:* ${area}` : '',
+      email ? `*Email:* ${email}` : '',
+      device ? `*Appliance Type:* ${device}` : '',
+      warranty ? `*Warranty Status:* ${warranty}` : '',
+      `*Issue / Message:* ${message}`,
+    ].filter(Boolean);
+
+    const url = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
+
+    setWhatsappLink(url);
+    setStatus('success');
+    form.reset();
+    setSelectedDevice(defaultDevice);
+
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   if (status === 'success') {
+    const boxClass =
+      variant === 'light'
+        ? 'rounded-lg border border-emerald-300 bg-emerald-50 p-6 text-center text-[#14171C]'
+        : 'rounded-lg border border-emerald-500 bg-emerald-900/40 p-6 text-center text-white';
+
+    const subtextClass = variant === 'light' ? 'mt-1.5 text-sm text-gray-700' : 'mt-1.5 text-sm text-gray-200';
+
     return (
-      <div className="rounded bg-emerald-900/40 p-6 text-center text-white border border-emerald-500">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
-        <h4 className="mt-3 text-lg font-bold">Form Submitted Successfully!</h4>
-        <p className="mt-1 text-sm text-gray-200">
-          Thank you! Our team will contact you shortly.
+      <div className={boxClass}>
+        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-500" />
+        <h4 className="mt-3 text-lg font-bold">Ready to Send on WhatsApp!</h4>
+        <p className={subtextClass}>
+          Your repair details have been formatted for WhatsApp. Click below if WhatsApp did not open
+          automatically, or call us directly for urgent dispatch in Kolkata.
         </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded bg-[#25D366] px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-[#111111] shadow transition hover:bg-[#1ebe5d]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Open WhatsApp Chat
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={BUSINESS_INFO.phoneHref}
+            className="inline-flex items-center gap-2 rounded bg-[#4B63D6] px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white shadow transition hover:bg-[#3c52c0]"
+          >
+            <Phone className="h-4 w-4" />
+            Call {BUSINESS_INFO.phone}
+          </a>
+        </div>
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="mt-4 rounded bg-[#4B63D6] px-4 py-2 text-xs font-bold uppercase text-white"
+          className="mt-4 text-xs font-semibold underline opacity-80 hover:opacity-100"
         >
-          Submit Another
+          Submit Another Request
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="fullName" className={labelClass}>
-          Full Name *
-        </label>
-        <input
-          id="fullName"
-          name="name"
-          type="text"
-          required
-          placeholder="Full Name"
-          className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#4B63D6] focus:outline-none"
-        />
-      </div>
-
+    <form onSubmit={handleSubmit} className="space-y-4 text-left">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="phone" className={labelClass}>
-            Phone *
+          <label htmlFor={`${uid}-name`} className={labelClass}>
+            Full Name *
           </label>
           <input
-            id="phone"
+            id={`${uid}-name`}
+            name="name"
+            type="text"
+            required
+            placeholder="Your Full Name"
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`${uid}-phone`} className={labelClass}>
+            Mobile Number *
+          </label>
+          <input
+            id={`${uid}-phone`}
             name="phone"
             type="tel"
             required
-            placeholder="Phone"
-            className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#4B63D6] focus:outline-none"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className={labelClass}>
-            Email *
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            placeholder="Email"
-            className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#4B63D6] focus:outline-none"
+            placeholder="e.g. 98300 00000"
+            className={inputClass}
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="warranty" className={labelClass}>
+          <label htmlFor={`${uid}-area`} className={labelClass}>
+            Area / Locality in Kolkata *
+          </label>
+          <input
+            id={`${uid}-area`}
+            name="area"
+            type="text"
+            required
+            placeholder="e.g. Garia, Jadavpur, Salt Lake"
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`${uid}-email`} className={labelClass}>
+            Email (Optional)
+          </label>
+          <input
+            id={`${uid}-email`}
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${uid}-warranty`} className={labelClass}>
             Warranty Status
           </label>
-          <select
-            id="warranty"
-            name="warranty_status"
-            className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#4B63D6] focus:outline-none"
-          >
+          <select id={`${uid}-warranty`} name="warranty_status" className={inputClass}>
             <option value="">– Select –</option>
-            <option value="Under Warranty">Under Warranty</option>
             <option value="Out Of Warranty">Out Of Warranty</option>
+            <option value="Under Warranty">Under Warranty</option>
             <option value="Don't Know">Don’t Know</option>
           </select>
         </div>
 
         <div>
-          <label htmlFor="device" className={labelClass}>
-            Type of Device
+          <label htmlFor={`${uid}-device`} className={labelClass}>
+            Type of Appliance *
           </label>
           <select
-            id="device"
+            id={`${uid}-device`}
             name="device_type"
-            className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#4B63D6] focus:outline-none"
+            required
+            value={selectedDevice}
+            onChange={(e) => setSelectedDevice(e.target.value)}
+            className={inputClass}
           >
-            <option value="">– Select –</option>
-            <option value="Air Conditioner">Air Conditioner</option>
-            <option value="Refrigerator">Refrigerator</option>
-            <option value="Washing Machine">Washing Machine</option>
-            <option value="Microwave">Microwave</option>
+            <option value="">– Select Appliance –</option>
+            {DEVICE_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
           </select>
         </div>
       </div>
 
       <div>
-        <label htmlFor="message" className={labelClass}>
-          Your Message *
+        <label htmlFor={`${uid}-message`} className={labelClass}>
+          Appliance Brand &amp; Issue Details *
         </label>
         <textarea
-          id="message"
+          id={`${uid}-message`}
           name="message"
           rows={3}
           required
-          placeholder="Your Message"
-          className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#4B63D6] focus:outline-none"
+          placeholder="Describe the brand and issue (e.g. LG Front Load not draining water)"
+          className={inputClass}
         />
       </div>
 
-      {status === 'error' && (
-        <p className="rounded bg-red-900/50 p-2.5 text-xs text-red-200">{errorMessage}</p>
+      {errorMessage && (
+        <p className="rounded bg-red-600/90 p-2.5 text-xs font-medium text-white">{errorMessage}</p>
       )}
 
       <button
         type="submit"
-        disabled={status === 'submitting'}
-        className="rounded bg-[#4B63D6] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3c52c0] disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#25D366] px-6 py-3 text-sm font-bold text-[#111111] shadow transition hover:bg-[#1ebe5d] sm:w-auto"
       >
-        {status === 'submitting' ? 'Submitting...' : 'Submit Form'}
+        <MessageCircle className="h-4 w-4" />
+        Send Booking via WhatsApp
       </button>
     </form>
   );
